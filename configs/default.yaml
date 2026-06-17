@@ -1,0 +1,43 @@
+# Default hyperparameters for the face classification/verification pipeline.
+# Override any of these from the CLI, e.g.:
+#   python scripts/train.py --config configs/default.yaml --epochs 10
+
+data:
+  cls_data_dir: "data/cls_data"      # expects train/, dev/, test/ subfolders with labels.txt + images/
+  ver_data_dir: "data/ver_data"      # expects the images referenced by the pairs files below
+  val_pairs_file: "data/val_pairs.txt"
+  test_pairs_file: "data/test_pairs.txt"
+  image_size: 112
+  num_classes: 8631
+
+augmentation:
+  enabled: true
+  horizontal_flip_prob: 0.5
+  color_jitter: [0.2, 0.2, 0.2, 0.1]   # brightness, contrast, saturation, hue
+  rotation_degrees: 10
+  normalize_mean: [0.5, 0.5, 0.5]
+  normalize_std: [0.5, 0.5, 0.5]
+
+train:
+  epochs: 40
+  batch_size: 64
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  label_smoothing: 0.1
+  num_workers: 4
+  checkpoint_dir: "checkpoints"
+
+scheduler:
+  name: "multistep"
+  milestones: [10, 15]
+  gamma: 0.1
+
+verification:
+  fprs: ["1e-4", "5e-4", "1e-3", "5e-3", "5e-2"]
+
+logging:
+  use_wandb: false           # set true and export WANDB_API_KEY to enable
+  wandb_project: "face-verification"
+  wandb_entity: null         # your wandb username or team, set via env/CLI
+  run_name: null
